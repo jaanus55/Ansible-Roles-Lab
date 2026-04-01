@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+</head>
+<body>
+    <h1>{{ app_name }}</h1>
+
+    <p><strong>Serveri nimi:</strong> {{ server_name }}</p>
+    <p><strong>Keskkond:</strong> {{ app_environment }}</p>
+
+    {% if debug_mode %}
+    <hr>
+    <h2>Debug info</h2>
+    <p><strong>Hostname:</strong> {{ ansible_hostname }}</p>
+    <p><strong>Distribution:</strong> {{ ansible_distribution }}</p>
+    {% endif %}
+</body>
+</html>
