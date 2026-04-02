@@ -1,15 +1,32 @@
 ---
 all:
   children:
-    webservers:
+    dev_web:
       children:
         production:
           hosts:
-            web01:
-              ansible_host: 10.0.29.23
+            prod01:
+              ansible_host: 10.0.29.22
               ansible_user: ansible
+              environment: production
+
         development:
           hosts:
             dev01:
-              ansible_host: 10.0.28.23
+              ansible_host: 10.0.29.23
               ansible_user: ansible
+              environment: development
+
+    webservers:
+      hosts:
+        dev_web_local:
+          ansible_host: localhost
+          ansible_connection: local
+          environment: development
+
+    staging_web:
+      hosts:
+        staging01:
+          ansible_host: 10.0.29.23
+          ansible_user: ansible
+          environment: staging

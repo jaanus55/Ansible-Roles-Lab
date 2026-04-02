@@ -1,0 +1,13 @@
+---
+- name: Deploy Development Environment
+  hosts: dev_web
+  become: true
+
+  roles:
+    - role: nginx
+      vars:
+        environment: "development"
+        server_name: "dev.example.local"
+        debug_mode: true
+        max_connections: 100
+        site_color: "#FFA500"  # Orange
